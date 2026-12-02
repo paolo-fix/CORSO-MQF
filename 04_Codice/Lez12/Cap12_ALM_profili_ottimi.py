@@ -205,7 +205,7 @@ ax.bar(
     width=BAR_WIDTH,
     bottom=fabbisogni + rimborso_funding,
     color=USE_COLORS[2],
-    label="Giacenza finale",
+    label="Giacenza inutilizzata",
 )
 
 tot_risorse = cash_flow_attivi + giacenza_ereditata + nuovo_funding

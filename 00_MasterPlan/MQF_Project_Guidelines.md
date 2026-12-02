@@ -671,6 +671,18 @@ Al salvataggio Scientific WorkPlace 5.5 può spezzare su più righe di commento 
 
 Il warning di hyperref `Option 'pdfauthor' has already been used`, prodotto da questa struttura, è innocuo: incide solo sulle proprietà del file PDF (autore e titolo) e non sull'aspetto delle slides.
 
+#### Compilazione PDF in Scientific WorkPlace 5.5 con MiKTeX
+
+Per ottenere in SWP 5.5 la stessa impaginazione di Overleaf, la compilazione PDF usa MiKTeX e non la distribuzione TrueTeX interna, che risale al 2007–2008 e produce font e spaziature diverse.
+
+Configurazione (una sola volta per computer):
+
+1. MiKTeX aggiornato, con installazione automatica dei pacchetti mancanti: `initexmf --set-config-value=[MPM]AutoInstall=1`.
+2. Copia di `C:\swp55\TCITeX\TeX\LaTeX\SWmacros` e `SWmisc` in `%LOCALAPPDATA%\TCITeX\tex\latex\` e registrazione della cartella: `initexmf --register-root="%LOCALAPPDATA%\TCITeX"`, poi `initexmf --update-fndb`.
+3. In SWP, *Typeset > Expert Settings > PDF Format Settings*: formattatore **MiKTeX pdfTeX**, con *Executable filename* `C:/Users/PaUser/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe` e TeX command `%x "%f"`. Il formattatore TrueTeX resta disponibile.
+
+Alla prima compilazione con MiKTeX di un documento già compilato con TrueTeX vanno eliminati i file ausiliari (`.aux`, `.nav`, `.snm`, `.toc`, `.out`) nella cartella del documento e nella cartella temporanea di SWP: quelli scritti dal beamer del 2007 interrompono la compilazione con l'errore `\beamer@endinputifotherversion`. Ogni documento con figure importate in SWP deve contenere il campo TeX `Grafica natwidth` (sezione 8).
+
 ### 10.3 Enumerazioni e liste
 
 Per le enumerazioni progressive si usa `stepenumerate`, con numerazione esplicita nella forma:
