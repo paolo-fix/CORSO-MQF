@@ -115,7 +115,7 @@
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-Nel modello ALM del Capitolo~12 i coefficienti futuri sono trattati come
+Nel modello ALM del Capitolo~12, i coefficienti futuri sono trattati come
 \textbf{noti} al momento della decisione iniziale.
 
 \medskip
@@ -185,8 +185,14 @@ le possibilit\`a di reagire domani dipendono dalle scelte fatte oggi?}
 \medskip
 
 \begin{center}
-{\small La distinzione essenziale \`e tra dimensione temporale e incertezza:
-un problema pu\`o essere multiperiodale senza essere stocastico.}
+{\small
+Un modello pu\`{o} considerare pi\`{u} date
+future senza essere stocastico:
+nel modello ALM deterministico del Capitolo~12,
+i dati futuri sono considerati noti.
+Qui, invece, introduciamo l'incertezza
+sulla loro evoluzione.
+}
 \end{center}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
@@ -277,7 +283,7 @@ Tre esercizi in aula accompagnano il percorso.
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-\textbf{Caso deterministico}: alla data $t$ un vettore di dati fissati,
+\textbf{Caso deterministico}: alla data $t$, un vettore di dati fissati,
 {\small
 \[
 \bar\xi_t=(\bar\xi_{t1},\ldots,\bar\xi_{tm})'\in\R^m,
@@ -287,7 +293,7 @@ t\in\mathcal T.
 }
 {\footnotesize La barra indica valori fissati nel problema, non valori attesi.}
 
-\medskip
+%\medskip
 
 \textbf{Caso incerto}: gli stessi dati diventano vettori aleatori,
 {\small
@@ -299,16 +305,36 @@ t\in\mathcal T.
 }
 
 \begin{stepitemize}
-\item Per ogni $\omega$, la successione $\xi_0(\omega),\ldots,\xi_T(\omega)$ \`e
-una possibile traiettoria dei dati esogeni.
+%\item Per ogni $\omega$, la successione $\xi_0(\omega),\ldots,\xi_T(\omega)$ \`e una possibile traiettoria dei dati esogeni.
+\item Per ogni $\omega$, la successione
+$\xi_0(\omega),\ldots,\xi_T(\omega)$
+descrive una traiettoria completa del processo.
+Il vettore $\xi=(\xi_1,\ldots,\xi_T)'$
+raccoglie invece i dati futuri rilevanti
+per la decisione, escludendo la data iniziale.
 
-\item Nessuna ipotesi di indipendenza fra componenti o fra date: le
-dipendenze appartengono alla legge congiunta del processo.
+%\item Nessuna ipotesi di indipendenza fra componenti o fra date: le dipendenze appartengono alla legge congiunta del processo.
+\item Le componenti dei dati aleatori
+possono essere dipendenti tra loro,
+cos\`{i} come i dati osservati
+a date differenti.
+Il modello probabilistico deve
+tenere conto di queste dipendenze.
 
-\item Caso SVB-ALM:
-$\bar Z_t=(\bar R_t,\bar C_t,\bar F_t)\longrightarrow
-Z_t=(Z_t^R,Z_t^C,Z_t^F)$.
+
+%\item Caso SVB-ALM: $\bar Z_t=(\bar R_t,\bar C_t,\bar F_t)\longrightarrow Z_t=(Z_t^R,Z_t^C,Z_t^F)$.
+
+\item Nel caso SVB--ALM, il vettore
+generico $\bar\xi_t$ corrisponde
+alle condizioni economico-finanziarie
+$\bar Z_t=(\bar R_t,\bar C_t,\bar F_t)$. Esse determinano i coefficienti noti
+$a_{tj}$, $d_t$, $r_t^g$, $r_t^u$
+e $\bar u_t$.
+Nel modello stocastico, tali coefficienti
+dipendono invece dallo stato aleatorio $Z_t$, che rappresenta la specificazione del vettore aleatorio $\xi_t$.
+
 \end{stepitemize}
+
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
 %BeginExpansion
@@ -446,11 +472,17 @@ dell'ALM.}
 %EndExpansion
 
 \begin{center}
-\includegraphics[width=0.42\textwidth]
+\includegraphics[width=0.35\textwidth]
 {Cap14_rappresentazione_scenari.png}
 \end{center}
 
-\vspace{-3mm}
+\vspace{-0.2cm}
+
+{\small
+Consideriamo $N$ scenari, con le rispettive probabilit\`a:
+}
+
+\vspace{-0.2cm}
 
 {\small
 % \[
@@ -464,10 +496,12 @@ dell'ALM.}
 % \]
 \[
 \left\{(\xi_s,p_s):s\in\mathcal S\right\},
-\qquad
+\quad
 p_s\geq0,
-\qquad
-\sum_{s\in\mathcal S}p_s=1.
+\quad
+\sum_{s\in\mathcal S}p_s=1,
+\quad
+\mathcal S=\{1,\ldots,N\}.
 \]
 \[
 \E[\varphi(\xi)]
@@ -484,15 +518,19 @@ p_s\geq0,
 
 {\small
 \begin{stepitemize}
-\item Supporto finito completamente enumerato: rappresentazione esatta.
-Simulazione, moment matching o riduzione degli scenari: rappresentazione
-generalmente approssimata.
+\item La rappresentazione \`{e} esatta
+se comprende tutti i possibili scenari
+con le rispettive probabilit\`{a}.
+Se gli scenari sono ottenuti da
+simulazione, moment matching, o riduzione,
+la rappresentazione \`{e} generalmente
+approssimata.
 
 \vspace{-1mm}
 
 %\item Uguaglianza esatta se si includono tutti i valori di un supporto finito; altrimenti approssimazione.
 
-\item Con pi\`u date uno scenario \`e la traiettoria completa
+\item Con pi\`u date, uno scenario \`e la traiettoria completa
 $\xi_s=(\xi_1^s,\ldots,\xi_T^s)$, \textbf{non} lo stato a una singola data.
 \end{stepitemize}
 }
@@ -505,6 +543,80 @@ $\xi_s=(\xi_1^s,\ldots,\xi_T^s)$, \textbf{non} lo stato a una singola data.
 %BeginExpansion
 \end{frame}%
 %EndExpansion
+
+
+
+%****************************************
+% Nuova slide dopo la slide 8
+%****************************************
+
+\subsection{Come leggere gli indici degli scenari}%
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\QTR{frametitle}{Due indici: tempo e scenario}
+
+%TCIMACRO{\TeXButton{Transparency}{\setbeamercovered{transparent=20}}}%
+%BeginExpansion
+\setbeamercovered{transparent=20}%
+%EndExpansion
+
+Utilizziamo due indici con significati distinti:
+
+\[
+\boxed{
+t=\text{data},
+\qquad
+s=\text{scenario}.
+}
+\]
+
+\medskip
+
+Il vettore aleatorio $\xi$ rappresenta
+l'incertezza complessiva.
+
+La sua realizzazione nello scenario $s$
+\`{e} la traiettoria
+
+\[
+\xi_s=
+(\xi_1^s,\xi_2^s,\ldots,\xi_T^s).
+\]
+
+\begin{stepitemize}
+
+\item $\xi_s$: intera traiettoria
+dello scenario $s$.
+
+\item $\xi_t^s$: dati alla data $t$
+lungo la traiettoria $s$.
+
+\item $p_s$: probabilit\`{a}
+dell'intera traiettoria $s$.
+
+\end{stepitemize}
+
+\medskip
+
+{\small
+\textbf{Convenzione:}
+il pedice $s$ in $\xi_s$
+identifica la realizzazione completa;
+l'apice $s$ in $\xi_t^s$
+distingue gli scenari quando
+\`{e} gi\`{a} presente l'indice temporale $t$.
+}
+
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+
 
 %****************************************
 
@@ -523,26 +635,34 @@ $\xi_s=(\xi_1^s,\ldots,\xi_T^s)$, \textbf{non} lo stato a una singola data.
 %EndExpansion
 
 \begin{stepitemize}
-\item \textbf{Enumerazione esatta}: supporto finito e gestibile,
-$p_s=\Prob(\xi=\xi_s)$, nessuna approssimazione.
+\item \textbf{Enumerazione esatta}:
+si considerano tutte le realizzazioni
+di un supporto finito e gestibile,
+con $p_s=\Prob(\xi=\xi_s)$.
+Nessuna approssimazione.
+Nel caso SVB--ALM, gli scenari sono
+le traiettorie ammissibili di una
+\textbf{catena di Markov} a stati finiti.
 
-\item \textbf{Generazione di traiettorie}: simulazione da un modello; nel
-Monte Carlo elementare $\xi_s=\xi^{(s)}$ e $p_s=1/M$. Con un numero finito di
-stati e transizioni note si enumerano le traiettorie: \textbf{catene di
-Markov}.
+\item \textbf{Generazione di traiettorie}:
+si simulano realizzazioni da un
+modello probabilistico.
+Nel Monte Carlo elementare,
+$\xi_s=\xi^{(s)}$ e $p_s=1/M$.
 
 \item \textbf{Moment matching}: $\xi_s$ e $p_s$ tali che
 $\sum_sp_s\,g_k(\xi_s)\approx\mu_k$, $k=1,\ldots,K$ (medie, varianze,
 covarianze).
 
-\item \textbf{Riduzione}: da un insieme di $M$ scenari a un sottoinsieme di
+\item \textbf{Riduzione}: da un insieme di $M$ scenari, a un sottoinsieme di
 $N<M$, con nuovi pesi $\widetilde p_s$.
 \end{stepitemize}
 
 \medskip
 
-{\footnotesize Campionamento interno e algoritmi di riduzione non vengono
-sviluppati nel corso.}
+%{\footnotesize
+%Gli algoritmi di generazione e riduzione degli scenari non vengono sviluppati nel dettaglio.
+%}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
 %BeginExpansion
@@ -588,8 +708,12 @@ p_{ij}=\Prob(Z_{t+1}=z_j\mid Z_t=z_i).
 \item $P=(p_{ij})$ descrive \textbf{congiuntamente} gli otto stati: nessuna
 ipotesi di indipendenza fra tasso, rischio di credito e tensione sul funding.
 
-\item Lo stato iniziale $Z_0=z_{i_0}$ \`e noto; l'incertezza riguarda
-$Z_1,\ldots,Z_4$.
+
+\item Lo stato iniziale $Z_0=z_{i_0}$
+\`{e} noto, dove $i_0\in\{1,\ldots,8\}$
+identifica lo stato occupato alla data $0$.
+L'incertezza riguarda $Z_1,\ldots,Z_4$.
+
 
 \item Uno scenario \`e una traiettoria completa
 \[
@@ -625,13 +749,13 @@ positiva.
 %EndExpansion
 
 \begin{center}
-\includegraphics[width=0.72\textwidth]
+\includegraphics[width=0.68\textwidth]
 {Cap14_albero_markoviano_scenari.png}
 \end{center}
 
 \vspace{-3mm}
 
-Per la propriet\`a di Markov
+Per la propriet\`a di Markov,
 {\small
 \[
 p_s=p_{i_0i_1^s}\,p_{i_1^si_2^s}\,p_{i_2^si_3^s}\,p_{i_3^si_4^s},
@@ -640,9 +764,16 @@ P\longrightarrow\text{traiettorie ammissibili}\longrightarrow\{(\xi_s,p_s)\}.
 \]
 }
 
-{\footnotesize I nodi intermedi sono stati del processo, non stadi
-decisionali: l'intera traiettoria \`e una sola realizzazione osservata prima
-del ricorso.}
+{\footnotesize
+L'albero descrive le possibili evoluzioni
+dell'ambiente economico-finanziario
+dalla data $0$ alla data $4$.
+La banca sceglie il portafoglio iniziale
+alla data $0$, prima di conoscere
+l'evoluzione futura. Nel modello a due stadi,
+le decisioni di ricorso sono determinate
+conoscendo l'intera traiettoria realizzata.
+}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
 %BeginExpansion
@@ -676,11 +807,28 @@ probabilit\`a aggrega tutte le traiettorie che terminano in $z_j$:
 \]
 
 \begin{stepitemize}
-\item La distribuzione terminale \textbf{non} contiene gli stati attraversati
-alle date intermedie.
 
-\item Nel caso SVB-ALM quegli stati contano: a ogni data lo stato determina
-i coefficienti del modello,
+\item La probabilit\`{a} dello stato finale
+somma le probabilit\`{a} delle traiettorie
+che vi conducono, senza distinguere
+gli stati attraversati alle date precedenti.
+
+
+\item Nel caso SVB--ALM, lo stato
+alla data $t$ nello scenario $s$ \`{e}
+
+{\small
+\[
+Z_t^s=(Z_t^{R,s},Z_t^{C,s},Z_t^{F,s}).
+\]
+}
+
+La successione
+$\xi_s=(Z_1^s,\ldots,Z_4^s)$
+identifica l'intera traiettoria.
+A ogni data, lo stato determina
+i coefficienti finanziari:
+
 {\small
 \[
 Z_t^s
@@ -694,6 +842,8 @@ r_t^{u,s},\;
 \right).
 \]
 }
+
+
 \end{stepitemize}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
@@ -937,6 +1087,78 @@ di ricorso dello scenario $s$.
 \end{frame}%
 %EndExpansion
 
+
+%****************************************
+% Nuova slide dopo la slide 16
+%****************************************
+
+\subsection{Dal bilancio alla matrice di ricorso}%
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\QTR{frametitle}{Dal bilancio di liquidit\`{a} alla matrice di ricorso}
+
+%TCIMACRO{\TeXButton{Transparency}{\setbeamercovered{transparent=20}}}%
+%BeginExpansion
+\setbeamercovered{transparent=20}%
+%EndExpansion
+
+Nel caso SVB--ALM, il bilancio di liquidit\`{a}
+alla prima data dello scenario $s$ \`{e}
+
+\[
+\sum_{j=1}^{4}a_{1j}^s x_j+u_1^s
+=
+d_1^s+g_1^s.
+\]
+
+Portando le variabili di ricorso
+al primo membro, otteniamo
+
+\[
+\underbrace{
+\sum_{j=1}^{4}a_{1j}^s x_j
+}_{\text{prima riga di }T_sx}
++
+\underbrace{
+(-g_1^s+u_1^s)
+}_{\text{prima riga di }W_sy_s}
+=
+\underbrace{d_1^s}_{\text{prima componente di }h_s}.
+\]
+
+\medskip
+
+La forma matriciale
+
+\[
+T_sx+W_sy_s=h_s
+\]
+
+raccoglie i quattro bilanci
+di liquidit\`{a} dello scenario.
+
+\medskip
+
+%{\small
+%\textbf{Messaggio chiave:}
+%le matrici non introducono nuovi vincoli:
+%organizzano quelli gi\`{a} presenti
+%nel modello finanziario.
+%}
+
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+
+
+
+
 %****************************************
 
 \subsection{Coefficienti SVB}%
@@ -955,7 +1177,7 @@ di ricorso dello scenario $s$.
 
 {\small $T_s=A^{CF,s}$ raccoglie i cash flow $a_{tj}^s$ (matrice $4\times4$),
 $h_s=(d_1^s,\ldots,d_4^s)'$ i fabbisogni,
-$y_s=(g_1^s,\ldots,g_4^s,u_1^s,u_2^s,u_3^s)'$ giacenze e funding.}
+$y_s=(g_1^s,\ldots,g_4^s,u_1^s,u_2^s,u_3^s)'$ include giacenze e funding.}
 
 {\scriptsize
 \[
@@ -1017,7 +1239,7 @@ finanziario del Capitolo~12.
 
 \medskip
 
-Un intermediario ha gi\`a assunto $x=(4,\;6)'$. Alla data successiva deve
+Un intermediario ha gi\`a assunto $x=(4,\;6)'$. Alla data successiva, deve
 soddisfare un fabbisogno di liquidit\`a $d=8$; due scenari con $p_1=0.8$ e
 $p_2=0.2$.
 {\small
@@ -1031,6 +1253,7 @@ a_s'x+u_s=d+g_s,
 g_s,u_s\geq0.
 \]
 }
+
 Costo unitario del funding $1$ nello scenario~1 e $4$ nello scenario~2; la
 liquidit\`a residua non produce rendimento.
 
@@ -1103,6 +1326,78 @@ stessa allocazione produce conseguenze diverse nei diversi scenari.}
 \end{frame}%
 %EndExpansion
 
+
+
+
+%****************************************
+% Nuova slide dopo la slide 19
+%****************************************
+
+\subsection{Dalla valutazione alla scelta ottima}%
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\QTR{frametitle}{Valutare una decisione non significa sceglierla}
+
+%TCIMACRO{\TeXButton{Transparency}{\setbeamercovered{transparent=20}}}%
+%BeginExpansion
+\setbeamercovered{transparent=20}%
+%EndExpansion
+
+\textbf{Nell'esercizio precedente}
+
+La decisione iniziale era assegnata:
+
+\[
+x=(4,6)'.
+\]
+
+Abbiamo calcolato il suo valore complessivo:
+
+\[
+V(x)
+=
+c'x+\sum_{s\in\mathcal S}p_sQ_s(x)
+=
+14.24.
+\]
+
+\medskip
+
+\textbf{Nel programma stocastico}
+
+La decisione iniziale non \`{e}
+pi\`{u} assegnata: deve essere scelta.
+
+\[
+\max_{x\in\mathcal X_0}V(x)
+=
+\max_{x\in\mathcal X_0}
+\left\{
+c'x+\sum_{s\in\mathcal S}p_sQ_s(x)
+\right\}.
+\]
+
+\medskip
+
+{\small
+\textbf{Distinzione fondamentale:}
+valutare una decisione significa
+calcolarne il risultato atteso;
+ottimizzare significa scegliere
+la decisione che produce il valore massimo.
+}
+
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+
+
 %****************************************
 
 \section{Il programma lineare stocastico a due stadi}
@@ -1114,14 +1409,14 @@ stessa allocazione produce conseguenze diverse nei diversi scenari.}
 \begin{frame}%
 %EndExpansion
 
-\QTR{frametitle}{Il programma stocastico a due stadi}
+\QTR{frametitle}{Il programma lineare stocastico a due stadi}
 
 %TCIMACRO{\TeXButton{Transparency}{\setbeamercovered{transparent=20}}}%
 %BeginExpansion
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-\begin{block}{Programma stocastico lineare a due stadi}
+\begin{block}{Programma lineare stocastico a due stadi}
 {\small
 \[
 \max_{x\in\mathcal X_0}
@@ -1139,7 +1434,7 @@ di primo stadio.
 \item $\E[Q(x,\xi)]$ \`e il valore atteso della risposta ottimale di secondo
 stadio.
 
-\item Per ogni scelta $x$ si considera l'intera distribuzione dei valori di
+\item Per ogni scelta $x$, si considera l'intera distribuzione dei valori di
 ricorso, non una sola conseguenza futura.
 \end{stepitemize}
 
@@ -1208,7 +1503,7 @@ tutte le variabili $y_s$:
 {\small
 \[
 \begin{aligned}
-\max_{x,\{y_s\}}\quad&
+\max_{x,\{y_s\}_{s\in\mathcal S}}\quad&
 c'x+\sum_{s\in\mathcal S}p_sq_s'y_s\\
 \text{s.v.}\quad&
 x\in\mathcal X_0,
@@ -1264,6 +1559,8 @@ replicati per ogni scenario, mentre il portafoglio iniziale $x$ resta unico.}
 liquida, $x_2$ quella pi\`u redditizia: $c'x=x_1+2x_2$. Due scenari,
 $p_1=0.75$ e $p_2=0.25$; fabbisogno $d=6$ in entrambi.}
 
+\vspace{-0.5cm}
+
 {\small
 \[
 \text{scenario 1: }\;x_1+0.8x_2+u_1=6+g_1,
@@ -1286,18 +1583,36 @@ Dati didattici, non una calibrazione del caso SVB.
 
 
 
-\medskip
+%\medskip
+
 
 \begin{stepitemize}
-\item Scenario~1: liquidit\`a $10-0.2x_2\geq8>6$ per ogni $x_2$, quindi
-$Q_1(x)=0$.
 
-\item Scenario~2: liquidit\`a $10-0.8x_2$, quindi
+\item \textbf{Scenario 1.}
+Sostituendo $x_1=10-x_2$, la liquidit\`{a}
+disponibile \`{e}
+%\vspace{-0.1cm}
 \[
-Q_2(x)=-6\max\{0,\;0.8x_2-4\}.
+L_1(x)=10-0.2x_2\geq8>6.
 \]
-Per $x_2\leq5$ la liquidit\`a basta anche nello scenario avverso.
+%\vspace{-0.1cm}
+Il fabbisogno \`{e} sempre coperto:
+$u_1^*=0$ e $Q_1(x)=0$.
+
+\item \textbf{Scenario 2.}
+La liquidit\`{a} disponibile \`{e}
+%\vspace{-0.1cm}
+$L_2(x)=10-0.8x_2$.
+Il funding necessario \`{e}
+\[
+u_2^*=\max\{0,6-L_2(x)\}
+     =\max\{0,0.8x_2-4\}.
+\]
+%\vspace{-0.1cm}
+Il suo costo porge $Q_2(x)=-6u_2^*$. Per $x_2\leq5$, non occorre funding.
+
 \end{stepitemize}
+
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
 %BeginExpansion
@@ -1324,7 +1639,7 @@ Per $x_2\leq5$ la liquidit\`a basta anche nello scenario avverso.
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-Con $x_1=10-x_2$ il contributo iniziale \`e $10+x_2$ e
+Con $x_1=10-x_2$, il contributo iniziale \`e $10+x_2$ e
 \[
 V(x_2)=10+x_2-0.25\cdot6\,\max\{0,\;0.8x_2-4\},
 \]
@@ -1337,10 +1652,10 @@ V(x_2)=
 \]
 
 \begin{stepitemize}
-\item Fino a $x_2=5$ il valore cresce: pi\`u redditivit\`a, nessun costo di
+\item Fino a $x_2=5$, il valore cresce: pi\`u redditivit\`a, nessun costo di
 ricorso.
 
-\item Oltre $x_2=5$ il valore diminuisce: serve funding nello scenario
+\item Oltre $x_2=5$, il valore diminuisce: serve funding nello scenario
 avverso.
 
 \item Il massimo \`e nel punto di raccordo:
@@ -1401,7 +1716,7 @@ il costo atteso del ricorso ne riduce il valore complessivo.
 \item L'allocazione bilanciata \textbf{non} \`e imposta da un vincolo di
 prudenza: emerge dall'ottimizzazione.
 
-\item Oltre $x_2=5$ il beneficio marginale della redditivit\`a \`e pi\`u che
+\item Oltre $x_2=5$, il beneficio marginale della redditivit\`a \`e pi\`u che
 compensato dal costo atteso del funding nello scenario avverso.
 \end{stepitemize}
 
@@ -1491,7 +1806,7 @@ dalla presenza simultanea di tutti gli scenari e dei loro pesi.
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-{\small Con tre scenari i vincoli di secondo stadio sono}
+{\small Con tre scenari, i vincoli di secondo stadio sono}
 {\small
 \[
 \begin{pmatrix}
@@ -1610,7 +1925,8 @@ della stessa decisione.
 
 \medskip
 
-{\small Due scenari con $p_1=0.6$ e $p_2=0.4$. Decisione iniziale
+{\small Due scenari, $\mathcal S=\{1,2\}$,
+con $p_1=0.6$ e $p_2=0.4$. Decisione iniziale
 $x=(x_1,x_2)'$ con $x_1+x_2=10$, $x_1,x_2\geq0$; contributo
 $c'x=x_1+1.5x_2$. Ricorso $y_s=(g_s,u_s)'$ con $g_s,u_s\geq0$ e bilanci}
 {\small
@@ -1679,9 +1995,13 @@ della decisione iniziale mantenendo la non anticipativit\`a.
 \item [2.] $x_1,x_2$ sono comuni ai due scenari; $(g_1,u_1)$ appartengono solo
 allo scenario~1, $(g_2,u_2)$ solo allo scenario~2.
 
-\item [3.] Con $x^{(1)}$ e $x^{(2)}$ indipendenti il modello sceglierebbe
-l'allocazione iniziale in base allo scenario che si realizzer\`a: userebbe al
-primo stadio un'informazione disponibile solo al secondo.
+\item [3.] Se $x^{(1)}$ e $x^{(2)}$
+fossero indipendenti, il modello
+ammetterebbe allocazioni iniziali
+diverse nei due scenari, come se
+lo scenario futuro fosse gi\`{a} noto
+alla data $0$. Ci\`{o} viola
+il principio di non anticipativit\`{a}.
 
 \item [4.] Le copie sono ammesse se si impone $x^{(1)}=x^{(2)}$; pi\`u
 semplicemente si usa un unico vettore $x$.
@@ -1782,7 +2102,7 @@ azioni correttive successive.
 multiperiodale pu\`o avere due soli stadi decisionali.
 
 \item [2.] Uno \textbf{scenario} \`e una traiettoria completa con la sua
-probabilit\`a; da una catena di Markov $p_s$ \`e il prodotto delle
+probabilit\`a; da una catena di Markov, $p_s$ \`e il prodotto delle
 transizioni.
 
 \item [3.] $Q_s(x)$ \`e il \textbf{valore della migliore risposta} disponibile

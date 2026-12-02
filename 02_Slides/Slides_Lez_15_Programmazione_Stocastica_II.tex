@@ -115,8 +115,8 @@
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-Nel Capitolo~14 la decisione iniziale $x$ viene assunta prima di conoscere lo
-scenario; dopo l'osservazione dello scenario $s$ il piano si adatta con il
+Nel Capitolo~14, la decisione iniziale $x$ viene assunta prima di conoscere lo
+scenario; dopo l'osservazione dello scenario $s$, il piano si adatta con il
 ricorso $y_s$.
 
 {\small
@@ -346,29 +346,73 @@ ammissibile possono produrre valori di $Q_s(x)$ molto diversi.
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
+
+{\small
+Il vincolo di secondo stadio si pu\`{o}
+riscrivere come
+\[
+W_sy_s=h_s-T_sx.
+\]
+Fissati $x$ e $s$, il ricorso deve compensare
+il termine noto $h_s-T_sx$.
+}
+
+\medskip
+
 \begin{block}{Ricorso completo}
-{\small Il secondo stadio \`e ammissibile per \textbf{qualunque} termine noto
-del sistema di ricorso.}
+{\small
+Per ogni scenario $s$ e per
+\textbf{qualunque} vettore $b$ della
+dimensione appropriata, esiste
+$y_s\in\mathcal X_s$ tale che
+$W_sy_s=b$.
+}
 \end{block}
 
 \begin{block}{Ricorso relativamente completo}
-{\small Il secondo stadio \`e ammissibile per i termini noti \textbf{generati}
-da $x\in\mathcal X_0$ e dagli scenari del modello.}
+{\small
+Per ogni $x\in\mathcal X_0$ e
+ogni scenario $s$, esiste
+$y_s\in\mathcal X_s$ tale che
+$W_sy_s=h_s-T_sx$.
+}
 \end{block}
 
 \medskip
 
 \begin{stepitemize}
-\item Il ricorso completo implica quello relativamente completo; il contrario
-non vale in generale.
+\item Il ricorso completo implica quello
+relativamente completo, ma non viceversa.
 
-\item Restringendo l'insieme $\mathcal X_0$ si pu\`o ottenere ricorso
-relativamente completo anche senza ricorso completo.
-
-\item \textbf{Lettura ALM}: il funding ha limiti di capacit\`a. Non serve
-compensare qualunque deficit immaginabile, ma i deficit generati dalle
-decisioni ammissibili negli scenari del modello.
+\item \textbf{Interpretazione ALM}: non occorre
+compensare qualsiasi deficit immaginabile,
+ma tutti quelli generati dalle decisioni
+ammissibili e dagli scenari considerati.
 \end{stepitemize}
+
+
+
+
+
+
+
+%\begin{block}{Ricorso completo}
+%{\small Il secondo stadio \`e ammissibile per \textbf{qualunque} termine noto del sistema di ricorso.}
+%\end{block}
+
+%\begin{block}{Ricorso relativamente completo}
+%{\small Il secondo stadio \`e ammissibile per i termini noti \textbf{generati} da $x\in\mathcal X_0$ e dagli scenari del modello.}
+%\end{block}
+
+\medskip
+
+%\begin{stepitemize}
+%\item Il ricorso completo implica quello relativamente completo; il contrario non vale in generale.
+
+%\item Restringendo l'insieme $\mathcal X_0$ si pu\`o ottenere ricorso relativamente completo anche senza ricorso completo.
+
+%\item \textbf{Lettura ALM}: il funding ha limiti di capacit\`a. Non serve compensare qualunque deficit immaginabile, ma i deficit generati dalle decisioni ammissibili negli scenari del modello.
+%\end{stepitemize}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
 %BeginExpansion
@@ -400,6 +444,8 @@ pi\`u liquida, la composizione \`e $(x,\;10-x)'$ con $0\leq x\leq10$.
 Fabbisogno $d=8$; dopo lo scenario: funding $0\leq u_s\leq\bar u_s$ e
 giacenza $g_s\geq0$, con bilancio $a_s'(x,\;10-x)'+u_s=8+g_s$.}
 
+\vspace{-0.3cm}
+
 {\small
 \[
 a_1'=(1,\;0.6),
@@ -412,18 +458,36 @@ a_2'=(1,\;0.2),
 \]
 }
 
-Il funding minimo necessario in ciascuno scenario \`e
 
 {\small
+Il funding minimo coincide con il deficit
+positivo di liquidit\`{a}:
 \[
-\begin{aligned}
-u_1^{\min}(x)&=\max\{0,\;2-0.4x\}\leq1
-&&\iff\quad x\geq2.5,\\
-u_2^{\min}(x)&=\max\{0,\;6-0.8x\}\leq2
-&&\iff\quad x\geq5.
-\end{aligned}
+u_s^{\min}(x)=
+\max\{0,\;8-a_s'(x,\;10-x)'\}.
 \]
 }
+
+%\medskip
+
+{\small
+\textbf{Scenario 1}: liquidit\`{a} disponibile $L_1(x)=x+0.6(10-x)=6+0.4x$.
+\[
+u_1^{\min}(x)=\max\{0,\;2-0.4x\}.
+\qquad
+u_1^{\min}(x)\leq1
+\iff x\geq2.5.
+\]
+
+\textbf{Scenario 2}: liquidit\`{a} disponibile $L_2(x)=x+0.2(10-x)=2+0.8x$.
+\[
+u_2^{\min}(x)=\max\{0,\;6-0.8x\}.
+\qquad
+u_2^{\min}(x)\leq2
+\iff x\geq5.
+\]
+}
+
 
 \begin{stepitemize}
 \item $x=4$: $u_1^{\min}=0.4<1$, ma $u_2^{\min}=2.8>2$. Il ricorso \`e
@@ -459,7 +523,7 @@ in entrambi gli scenari.
 %EndExpansion
 
 \begin{center}
-\includegraphics[width=0.56\textwidth]
+\includegraphics[width=0.54\textwidth]
 {Cap15_fattibilita_ricorso.png}
 \end{center}
 
@@ -470,10 +534,26 @@ in entrambi gli scenari.
 \item $0\leq x<2.5$: nessuno scenario; $\;2.5\leq x<5$: solo l'ordinario;
 $\;x\geq5$: entrambi.
 
-\item $\mathcal X_0=[0,10]$: niente ricorso relativamente completo ($x=4$).
-$\mathcal X_0=[5,10]$: relativamente completo, ma non completo.
+\vspace{-0.1cm}
 
-\item La fattibilit\`a \`e il \textbf{primo filtro}: solo dopo ha senso
+%\item $\mathcal X_0=[0,10]$: niente ricorso relativamente completo ($x=4$). $\mathcal X_0=[5,10]$: relativamente completo, ma non completo.
+
+\item Se $\mathcal X_0=[0,10]$, il ricorso
+non \`{e} relativamente completo:
+alcune decisioni iniziali, come $x=4$,
+non consentono di soddisfare
+entrambi gli scenari.
+
+Se invece $\mathcal X_0=[5,10]$,
+ogni decisione iniziale ammissibile
+consente il ricorso in entrambi
+gli scenari: il ricorso diventa
+\textbf{relativamente completo},
+ma non completo.
+
+\vspace{-0.1cm}
+
+\item La fattibilit\`a \`e il \textbf{primo filtro}: dopo ci\`{o}, ha senso
 studiare il valore economico del ricorso.
 \end{stepitemize}
 }
@@ -580,15 +660,19 @@ ammissibile, per esempio con $u=1.25$ e $g=0$.
 \item [3.] Con $\bar u=1<1.25$ nessuna coppia $(g,u)$ soddisfa il bilancio:
 il problema di secondo stadio \textbf{non} \`e ammissibile.
 
-\item [4.] La funzione di ricorso ha significato solo dove la capacit\`a di
-funding copre il deficit: il limite restringe le decisioni iniziali per le
-quali il ricorso esiste.
+\item [4.] Il limite alla capacit\`{a}
+di funding pu\`{o} rendere impossibile
+il ricorso per alcune decisioni iniziali.
+In tali casi, il problema di secondo stadio
+non ammette soluzioni e non \`{e}
+possibile determinarne un valore ottimo
+finito.
 \end{stepenumerate}
 
 \medskip
 
 \begin{center}
-{\small Prima di valutare $Q(x)$ occorre verificare che il secondo stadio
+{\small Prima di valutare $Q(x)$, occorre verificare che il secondo stadio
 ammetta soluzioni.}
 \end{center}
 
@@ -625,8 +709,9 @@ attraverso il termine noto
 h_s-T_sx.
 \]
 Decisioni diverse $x'$ e $x''$ producono, in generale,
-$Q_s(x')\neq Q_s(x'')$: la qualit\`a di $x$ dipende da $c'x$ \textbf{e} dal
-suo effetto sul ricorso.
+$Q_s(x')\neq Q_s(x'')$: la convenienza economica
+della decisione iniziale dipende da $c'x$
+\textbf{e} dal suo effetto sul ricorso.
 
 \medskip
 
@@ -674,23 +759,30 @@ secondo stadio.
 {\small $A_0=10\,000$ milioni di euro, $x_1+x_2=10\,000$; $x_1$ \`e l'attivo
 pi\`u liquido. Nello scenario avverso, con fabbisogno $d=6\,000$ e funding al
 costo del $3\%$:}
-
 {\small
 \[
-x_1+0.2x_2+u_2=6\,000+g_2,
-\qquad
-Q_2=-0.03\,u_2.
+x_1+0.2x_2+u_2=6\,000+g_2.
 \]
-}
-
-{\small Sostituendo $x_2=10\,000-x_1$:}
-
-{\small
+Il contributo economico del ricorso
+\`{e} $-0.03u_2$.
+}{\small
+Sostituendo $x_2=10\,000-x_1$
+nel bilancio di liquidit\`{a}:
 \[
-u_2^*(x_1)=\max\{0,\;4\,000-0.8x_1\},
+2\,000+0.8x_1+u_2=6\,000+g_2,
+\]
+da cui
+\[
+u_2=4\,000-0.8x_1+g_2.
+\]
+Poich\'{e} il funding \`{e} costoso
+e $u_2,g_2\geq0$, si sceglie
+il funding minimo necessario:
+\[
+u_2^*(x_1)=\max\{0,\;4\,000-0.8x_1\}.
 \]
 \[
-Q_2(x_1)=
+Q_2(x_1)=-0.03u_2^*(x_1)=
 \begin{cases}
 -120+0.024x_1, & 0\leq x_1\leq5\,000,\\[2pt]
 0, & 5\,000\leq x_1\leq10\,000.
@@ -699,8 +791,8 @@ Q_2(x_1)=
 }
 
 \begin{stepitemize}
-\item Verifica: $x_1=2\,000$ $\Rightarrow$ $u_2^*=2\,400$, $C_2=72$,
-$Q_2=-72$.
+\item Verifica: per $x_1=2\,000$,
+$u_2^*(x_1)=2\,400$ e $Q_2(x_1)=-72$.
 
 \item Il coefficiente $0.2$ \`e la quota dell'investimento disponibile alla
 data del fabbisogno, \textbf{non} un rendimento.
@@ -945,10 +1037,22 @@ Con $x_1=10-x_2$:
 \item [1.] Scenario~1: liquidit\`a $10-0.2x_2\geq8>6$, quindi non serve
 funding e $Q_1(x_2)=0$.
 
-Scenario~2: liquidit\`a $10-0.8x_2$; il deficit \`e $0.8x_2-4$ quando
-positivo:
+Scenario~2: la liquidit\`{a} disponibile
+\`{e}
 \[
-Q_2(x_2)=-6\max\{0,\;0.8x_2-4\}.
+L_2(x_2)=x_1+0.2x_2
+        =10-0.8x_2.
+\]
+Il fabbisogno \`{e} $6$, quindi
+la differenza da coprire \`{e}
+\[
+6-L_2(x_2)=0.8x_2-4.
+\]
+Il funding minimo e il valore del ricorso sono
+\[
+u_2^*(x_2)=\max\{0,\;0.8x_2-4\},
+\qquad
+Q_2(x_2)=-6u_2^*(x_2).
 \]
 
 \item [2.] Con $c'x=x_1+2x_2=10+x_2$:
@@ -957,7 +1061,7 @@ V(x_2;p)=10+x_2-6p\max\{0,\;0.8x_2-4\}.
 \]
 \end{stepenumerate}
 
-\medskip
+%\medskip
 
 {\small $Q_2$ \`e concava e lineare a tratti, con punto angoloso in $x_2=5$:
 \`e la propriet\`a della funzione di ricorso vista poco fa.}
@@ -1046,7 +1150,7 @@ il solo scenario medio?}
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-Per interpretare la programmazione stocastica si confrontano tre valori di
+Per interpretare la programmazione stocastica, si confrontano tre valori di
 riferimento:
 \[
 z^{SP},
@@ -1132,10 +1236,10 @@ c'x_s+Q_s(x_s)
 }
 
 \begin{stepitemize}
-\item In SP si massimizza un valore atteso; in WS si calcola il valore atteso
+\item In SP, si massimizza un valore atteso; in WS, si calcola il valore atteso
 dei massimi.
 
-\item Nel modello a due stadi la differenza riguarda soltanto la decisione
+\item Nel modello a due stadi, la differenza riguarda soltanto la decisione
 iniziale: in entrambi il ricorso conosce lo scenario completo.
 \end{stepitemize}
 
@@ -1197,9 +1301,25 @@ c'x+\bar Q(x)
 scenari: \`e la soluzione di un nuovo programma lineare, costruito con i dati
 medi.
 
-\item Nel caso SVB-ALM: $\bar a_{tj}=\sum_sp_sa_{tj}^s$ e
-$\bar d_t=\sum_sp_sd_t^s$; lo stesso criterio vale per gli altri coefficienti
-incerti e per i limiti di funding.
+\item Nel caso SVB--ALM, i dati
+del problema medio corrispondono a:
+{\small
+\[
+\begin{array}{ll}
+\bar T: & \text{cash flow medi }
+             \bar a_{tj},\\
+\bar h: & \text{fabbisogni medi }
+             \bar d_t,\\
+\bar W: & \text{coefficienti medi dei
+             bilanci intertemporali},\\
+\bar q: & \text{coefficienti economici medi
+             di liquidit\`{a} e funding}.
+\end{array}
+\]
+}
+L'insieme $\bar{\mathcal Y}$ incorpora
+i limiti medi alla capacit\`{a}
+di funding.
 \end{stepitemize}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
@@ -1286,10 +1406,16 @@ problema medio}: \`e l'errore pi\`u frequente.
 \setbeamercovered{transparent=20}%
 %EndExpansion
 
-Per problemi di massimizzazione, con benchmark
-ben definiti e valori ottimi finiti, e con
-$x^{EV}$ che ammette ricorso in tutti gli
-scenari originari:
+Per problemi di massimizzazione,
+supponiamo che SP, WS e il problema medio
+ammettano soluzioni ottime di valore finito.
+Richiediamo inoltre che la decisione
+$x^{EV}$ ammetta un ricorso ottimo
+di valore finito in ogni scenario
+con probabilit\`{a} positiva.
+
+Sotto queste ipotesi, valgono
+l'ordinamento e le relazioni:
 {\small
 \[
 z^{WS}\geq z^{SP}\geq z^{EV},
@@ -1357,8 +1483,9 @@ positivo.}
 
 {\footnotesize Una banca dispone di $10$ milioni di euro da allocare fra cassa e
 riserve ($x_1$, rendimento unitario $0.01$) e titoli meno liquidi ($x_2$,
-rendimento unitario $0.05$): $x_1+x_2=10$, $x_1,x_2\geq0$. Alla data futura deve
-soddisfare un fabbisogno di liquidit\`a pari a $8$ milioni; dopo lo scenario
+rendimento unitario $0.05$): $x_1+x_2=10$, $x_1,x_2\geq0$. Il vettore dei rendimenti unitari
+\`{e} $c=(0.01,\;0.05)'$. Alla data futura, deve
+soddisfare un fabbisogno di liquidit\`a pari a $8$ milioni; dopo lo scenario,
 pu\`o raccogliere funding $u_s$, con $0\leq u_s\leq3$, o mantenere una giacenza
 $g_s\geq0$. Due scenari equiprobabili, $p_1=p_2=0.5$, con coefficienti di
 liquidit\`a $a_1'=(1,\;0.9)$ e $a_2'=(1,\;0.5)$; costo unitario del funding
@@ -1419,8 +1546,13 @@ Q_s(x)=\max_{\substack{g_s\geq0\\0\leq u_s\leq3}}
 
 \vspace{-2mm}
 
-{\footnotesize Nella forma $T_sx+W_sy_s=h_s$: $T_s=(1\;\;a_{s2})$,
-$W_s=(-1\;\;1)$, $h_s=8$, $q_s=(0,\;-\gamma_s)'$.}
+{\footnotesize
+Nella forma $T_sx+W_sy_s=h_s$, con
+$y_s=(g_s,\;u_s)'$:
+$T_s=(1\;\;a_{s2})$,
+$W_s=(-1\;\;1)$,
+$h_s=8$ e $q_s=(0,\;-\gamma_s)'$.
+}
 
 {\footnotesize
 \begin{stepitemize}
@@ -1428,23 +1560,48 @@ $W_s=(-1\;\;1)$, $h_s=8$, $q_s=(0,\;-\gamma_s)'$.}
 $Q_1=0$. Scenario~2: $a_2'x=10-0.5x_2$, quindi $u_2^*=\max\{0,\;0.5x_2-2\}$ e
 $Q_2=-0.20\,u_2^*$.
 
-\item Funzione obiettivo ridotta: $\Pi^{SP}(x_2)=0.10+0.04x_2$ fino a $x_2=4$,
-poi $0.30-0.01x_2$.
+\item Poich\'{e} $x_1=10-x_2$,
+il contributo iniziale \`{e}
+$c'x=0.10+0.04x_2$.
+Con scenari equiprobabili:
+\[
+\begin{aligned}
+\Pi^{SP}(x_2)
+=c'x+\tfrac12Q_1(x)+\tfrac12Q_2(x)=0.10+0.04x_2
+ -0.10\max\{0,\;0.5x_2-2\},
+\end{aligned}
+\]
+ossia $0.10+0.04x_2$ per $0\leq x_2\leq4$ e $0.30-0.01x_2$ per $4<x_2\leq10$.
 \end{stepitemize}
 }
 
-\vspace{-2mm}
 
-\begin{center}
-\includegraphics[width=0.44\textwidth]
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\includegraphics[width=0.75\linewidth]
 {Cap15_funzione_obiettivo_SP.png}
-\end{center}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.43\textwidth}
+\centering
+{\footnotesize
+La soluzione ottima \`{e} $x^{SP}=(6,\;4)'$ con valore $z^{SP}=\mathbf{0.26}$.
+}
+\end{minipage}
 
-\vspace{-4mm}
+%\vspace{-2mm}
 
-\begin{center}
-{\small $x^{SP}=(6,\;4)'$, $\qquad z^{SP}=0.26$}
-\end{center}
+%\begin{center}
+%\includegraphics[width=0.44\textwidth]
+%{Cap15_funzione_obiettivo_SP.png}
+%\end{center}
+
+%\vspace{-4mm}
+
+%\begin{center}
+%{\small $x^{SP}=(6,\;4)'$, $\qquad z^{SP}=0.26$}
+%\end{center}
 
 %TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
 %BeginExpansion
@@ -1473,17 +1630,17 @@ poi $0.30-0.01x_2$.
 
 {\footnotesize
 \textbf{WS}: scenario~1, ottimo $0.50$ con $x_2=10$; scenario~2, ottimo $0.26$
-con $x_2=4$; quindi $z^{WS}=0.5(0.50)+0.5(0.26)=0.38$.
+con $x_2=4$; quindi $z^{WS}=0.5(0.50)+0.5(0.26)=\mathbf{0.38}$.
 
 \smallskip
 
 \textbf{EV}: $\bar a_2=0.7$ e $\bar\gamma=0.11$; il funding parte da
 $x_2=20/3$ e $\Pi^{EV}(x_2)$ resta crescente.}
 
-\vspace{-2mm}
+%\vspace{-2mm}
 
 \begin{center}
-\includegraphics[width=0.44\textwidth]
+\includegraphics[width=0.52\textwidth]
 {Cap15_funzione_obiettivo_EV.png}
 \end{center}
 
@@ -1837,7 +1994,7 @@ terminano in $z_3$; uno scenario \`e una sola di esse.
 
 \begin{center}
 {\small Gli scenari e le loro probabilit\`a $p_s$ sono i pesi della forma
-estesa. Nel caso SVB-ALM vengono dalla catena a otto stati del
+estesa. Nel caso SVB-ALM, vengono dalla catena a otto stati del
 Capitolo~14.}
 \end{center}
 
@@ -1873,7 +2030,7 @@ Capitolo~14.}
 \item Considera congiuntamente gli scenari, le loro probabilit\`a e le
 possibilit\`a di ricorso.
 
-\item Nel caso lineare la forma estesa si risolve con i metodi consolidati della
+\item Nel caso lineare, la forma estesa si risolve con i metodi consolidati della
 programmazione lineare, anche con vincoli finanziari e operativi articolati.
 \end{stepitemize}
 
@@ -1996,5 +2153,294 @@ SVB-ALM.}
 %EndExpansion
 
 %****************************************
+
+
+%****************************************
+% MATERIALE DI BACK-UP
+%****************************************
+
+\section{Back-up}
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\vfill
+\begin{center}
+{\Huge\bfseries Back-up}
+\end{center}
+\vfill
+
+%TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
+%BeginExpansion
+\transboxout%
+%EndExpansion
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+%****************************************
+
+\subsection{Coefficienti medi SVB--ALM}%
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\QTR{frametitle}{Dal modello generale ai coefficienti medi SVB--ALM}
+
+{\small
+Nel problema medio, la funzione di ricorso
+e la decisione iniziale sono:
+\[
+\bar Q(x)
+=
+\max_{\bar y\in\bar{\mathcal Y}}
+\left\{
+\bar q'\bar y:\;
+\bar Tx+\bar W\bar y=\bar h
+\right\},
+\qquad
+\boxed{
+x^{EV}\in\arg\max_{x\in\mathcal X_0}
+\left\{
+c'x+\bar Q(x)
+\right\}.}
+\]
+}
+
+%\medskip
+
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{center}
+\begin{tabular}{c|p{6.5cm}}
+\hline
+\textbf{Generale} & \textbf{Corrispondenza SVB--ALM}\\
+\hline
+
+$\bar T$ &
+Matrice dei cash flow medi:
+$\displaystyle
+\bar a_{tj}=\sum_s p_sa_{tj}^s$.
+\\
+
+$\bar h$ &
+Fabbisogni medi:
+$\displaystyle
+\bar d_t=\sum_s p_sd_t^s$.
+\\
+
+$\bar W$ &
+Matrice dei bilanci intertemporali,
+con coefficienti
+$1+\bar r_t^g$ e $1+\bar r_t^u$.
+\\
+
+$\bar q$ &
+Coefficienti economici:
+$\bar r_t^g$ per le giacenze,
+$-\bar r_t^u$ per il funding.
+\\
+
+$\bar{\mathcal Y}$ &
+Vincoli operativi:
+$\displaystyle
+0\leq u_t^{EV}\leq
+\sum_s p_s\bar u_t^s$;
+giacenze non negative.
+\\
+
+\hline
+\end{tabular}
+\end{center}
+}
+
+\medskip
+
+{\footnotesize
+I tassi medi sono
+$\bar r_t^g=\sum_s p_sr_t^{g,s}$ e
+$\bar r_t^u=\sum_s p_sr_t^{u,s}$.
+Gli stessi tassi compaiono nei bilanci
+e nella funzione obiettivo, con ruoli distinti.
+}
+
+%TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
+%BeginExpansion
+\transboxout%
+%EndExpansion
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+%****************************************
+
+
+
+
+
+
+%****************************************
+\subsection{Back-up: calcolo WS}%
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\QTR{frametitle}{Back-up: calcolo del valore wait-and-see}
+
+{\footnotesize
+In WS, la decisione iniziale viene ottimizzata
+separatamente in ogni scenario.
+
+%\medskip
+
+\textbf{Scenario 1.}
+Poich\'{e} $x_1=10-x_2$ e $0\leq x_2\leq10$,
+\[
+a_1'x=10-0.1x_2\geq9>8.
+\]
+Il funding non serve: $u_1^*=0$ e $Q_1(x)=0$.
+Pertanto:
+\[
+\Pi_1^{WS}(x_2)=0.10+0.04x_2.
+\]
+La funzione \`{e} crescente, quindi
+\[
+x_2^{WS,1}=10,\qquad z_1^{WS}=0.50.
+\]
+
+%\medskip
+
+\textbf{Scenario 2.}
+Il funding ottimo \`{e} $u_2^*(x_2)=\max\{0,\;0.5x_2-2\}$. Pertanto:
+\[
+\Pi_2^{WS}(x_2)
+=0.10+0.04x_2
+-0.20\max\{0,\;0.5x_2-2\}.
+\]
+
+Distinguendo i due intervalli:
+\[
+\begin{aligned}
+x_2\leq4:\quad&
+\Pi_2^{WS}(x_2)=0.10+0.04x_2,\\[2pt]
+x_2>4:\quad&
+\Pi_2^{WS}(x_2)
+=0.10+0.04x_2
+-0.20(0.5x_2-2)=0.50-0.06x_2.
+\end{aligned}
+\]
+
+La funzione prima cresce e poi decresce:
+\[
+x_2^{WS,2}=4,\qquad z_2^{WS}=0.26.
+\]
+
+%\medskip
+
+Il valore atteso degli ottimi \`{e}
+$
+\boxed{
+z^{WS}=\tfrac12(0.50)+\tfrac12(0.26)=0.38.
+}
+$
+}
+
+%TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
+%BeginExpansion
+\transboxout%
+%EndExpansion
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+
+%****************************************
+\subsection{Back-up: calcolo EV}%
+
+%TCIMACRO{\TeXButton{BeginFrame}{\begin{frame}}}%
+%BeginExpansion
+\begin{frame}%
+%EndExpansion
+
+\QTR{frametitle}{Back-up: dal problema medio al valore EV}
+
+{\footnotesize
+\textbf{1. Costruzione del problema medio.}
+
+I parametri medi sono:
+\[
+\bar a_2=\tfrac12(0.9)+\tfrac12(0.5)=0.7,
+\qquad
+\bar\gamma=\tfrac12(0.02)+\tfrac12(0.20)=0.11.
+\]
+
+Il funding ottimo e la funzione obiettivo sono:
+\[
+\bar u^*(x_2)=\max\{0,\;0.3x_2-2\},
+\]
+\[
+\Pi^{EV}(x_2)=0.10+0.04x_2
+ -0.11\max\{0,\;0.3x_2-2\}.
+\]
+
+La funzione rimane crescente anche oltre
+$x_2=20/3$. Pertanto:
+\[
+x^{EV}=(0,\;10)',\qquad
+\Pi^{EV}(10)=0.39.
+\]
+}
+
+%\medskip
+
+{\footnotesize
+\textbf{2. Valutazione negli scenari originari.}
+
+Fissando $x=x^{EV}$, si ottiene:
+\[
+\begin{array}{ll}
+\text{Scenario 1:} &
+9+u_1-g_1=8
+\quad\Rightarrow\quad Q_1(x^{EV})=0,\\[3pt]
+\text{Scenario 2:} &
+5+u_2-g_2=8
+\quad\Rightarrow\quad Q_2(x^{EV})=-0.60.
+\end{array}
+\]
+
+Il valore stocastico della decisione EV \`{e}:
+\[
+\boxed{
+z^{EV}=0.50+\tfrac12(0)+\tfrac12(-0.60)=0.20.
+}
+\]
+}
+
+{\footnotesize
+\textbf{Attenzione:}
+$0.39$ \`{e} l'ottimo del problema medio;
+$0.20$ \`{e} il valore di $x^{EV}$
+negli scenari originari.
+}
+
+%TCIMACRO{\TeXButton{Transition: Box Out}{\transboxout}}%
+%BeginExpansion
+\transboxout%
+%EndExpansion
+%TCIMACRO{\TeXButton{EndFrame}{\end{frame}}}%
+%BeginExpansion
+\end{frame}%
+%EndExpansion
+
+
 
 \end{document}
